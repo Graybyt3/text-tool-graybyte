@@ -191,9 +191,9 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
         input[type="text"],
         input[type="number"] {
             width: 100%;
-            padding: 11px;
+            padding: 5px 30px;
             margin: 7px 0px 0px 0px;
-            font-size: 0.6rem;
+            font-size: 0.4rem;
             color: #0dff00d6;
             border: 1px solid #38ff00;
             border-radius: 9px;
@@ -260,21 +260,21 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
 
         .popup-notification {
             position: fixed;
-            bottom: 0px;
-            right: 5px;
+            top: 12px;
+            right: 14px;
             left: auto;
             transform: none;
-            background: rgba(20, 20, 40, 0.7);
-            padding: 10px;
-            border: 2px solid red;
-            border-radius: 8px;
+            background: rgba(38, 32, 85, 0.2);
+            padding: 8px;
+            border: 1px solid #ffd600;
+            border-radius: 9px;
             font-family: 'Play', sans-serif;
-            font-size: 1.0em;
+            font-size: 0.7em;
             font-weight: 600;
             text-align: center;
-            width: 25%;
+            width: 38%;
             z-index: 1000;
-            animation: popupFade 1s ease-in-out forwards;
+            animation: popupFade 1.5s ease-in-out forwards;
             box-sizing: border-box;
         }
 
@@ -420,11 +420,11 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
         }
 
         .cyber-button {
-            padding: 9px 28px;
+            padding: 9px 20px;
             background: #00000094;
             border: 1px solid #f600ff;
             color: #25ff00f2;
-            font-size: 0.5rem;
+            font-size: 0.4rem;
             margin: 0px;
             /* font-weight: 900; */
             border-radius: 9px;
@@ -620,7 +620,10 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
                         <button type="button" class="cyber-button" id="removeSlashBtn">🆑 RM / DUP</button>
                         <button type="button" class="cyber-button" id="rmConBtn">⁉️ RM-CON</button>
                         <button type="button" class="cyber-button" id="rmNonBtn">⛔ RM-NON</button>
+                        <!--
+
                         <button type="button" class="cyber-button" id="rmnNumBtn">🔢 RMN-NUM</button>
+                        -->
                         <button type="button" class="cyber-button" id="uppeBtn">🇦 UPPE</button>
                         <button type="button" class="cyber-button" id="loweBtn"> LOWE</button>
                         <button type="button" class="cyber-button" id="capeBtn">🆎 CAPE</button>
@@ -629,7 +632,9 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
                         <button type="button" class="cyber-button" id="webCBtn">📩 WEB-C</button>
                         <button type="button" class="cyber-button" id="webRBtn">📖 WEB-R</button>
                         <button type="button" class="cyber-button" id="sUrlBtn">🔇 S-URL</button>
+                        <!--
                         <button type="button" class="cyber-button" id="newTabBtn">➕ NEW</button>
+                        -->
                         <button type="button" class="cyber-button" id="thomsFileBtn">🔥 THOMS</button>
                         <button type="button" class="cyber-button" id="lockBtn">🔒 LOCK</button>
                         <button type="button" class="cyber-button" id="unlockBtn">🔓 UNLOCK</button>
@@ -713,9 +718,9 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
             const popup = document.createElement('div');
             popup.className = 'popup-notification';
             popup.innerText = message;
-            popup.style.color = isError ? '#e53935' : '#ffffff';
+            popup.style.color = isError ? '#e53935' : '#02ff00';
             document.body.appendChild(popup);
-            setTimeout(() => popup.remove(), 1000);
+            setTimeout(() => popup.remove(), 1500);
         }
         function webCFunc() {
             const inputText = document.getElementById('inputText').value.trim();
@@ -847,7 +852,7 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
 
                 document.getElementById('inputText').focus();
 
-                showNotification('[+] ALL FORMS CLEARED [+]');
+                showNotification('✅ ALL FORMS CLEARED ✅');
             }
 
         function runAndClear(processingFn) {
@@ -861,7 +866,7 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
 
                         try {
                             await navigator.clipboard.writeText(output);
-                            showNotification('[+] PASTED IN CLIPBOARD [+]');
+                            showNotification('✅ PASTED IN CLIPBOARD ✅');
                         } catch (e) {
                             console.error('Clipboard copy failed:', e);
                         }
@@ -1575,9 +1580,9 @@ Output:
 
             try {
                 window.open(currentUrl, '_blank');
-                showNotification('[+] TOOL OPENED IN NEW TAB [+]');
+                showNotification('✅ TOOL OPENED IN NEW TAB ✅');
             } catch (e) {
-                showNotification('[!] FAILED TO OPEN NEW TAB [!]', true);
+                showNotification('⚠️ FAILED TO OPEN NEW TAB ⚠️', true);
                 console.error('New tab error:', e);
             }
         }
@@ -1805,14 +1810,14 @@ Output:
         document.getElementById('removeSlashBtn').addEventListener('click', runAndClear(removeSlashAndDedupFunc));
         document.getElementById('rmConBtn').addEventListener('click', runAndClear(rmConFunc));
         document.getElementById('rmNonBtn').addEventListener('click', runAndClear(rmNonFunc));
-        document.getElementById('rmnNumBtn').addEventListener('click', runAndClear(rmnNumFunc));
+      //  document.getElementById('rmnNumBtn').addEventListener('click', runAndClear(rmnNumFunc));
         document.getElementById('uppeBtn').addEventListener('click', runAndClear(uppeFunc));
         document.getElementById('loweBtn').addEventListener('click', runAndClear(loweFunc));
         document.getElementById('capeBtn').addEventListener('click', runAndClear(capeFunc));
         document.getElementById('shuffleBtn').addEventListener('click', runAndClear(shuffleTextFunc));
         document.getElementById('smtpExBtn').addEventListener('click', runAndClear(smtpExFunc));
         document.getElementById('sUrlBtn').addEventListener('click', runAndClear(sUrlFunc));
-        document.getElementById('newTabBtn').addEventListener('click', openInNewTab);
+      //  document.getElementById('newTabBtn').addEventListener('click', openInNewTab);
         document.getElementById('shopBtn').addEventListener('click', runAndClear(shopFunc));
         document.getElementById('webCBtn').addEventListener('click', runAndClear(webCFunc));
         document.getElementById('webRBtn').addEventListener('click', runAndClear(webRFunc));
@@ -1826,13 +1831,13 @@ Output:
         document.getElementById('copyBtn').addEventListener('click', function () {
             const outputText = document.getElementById('outputText');
             if (!outputText.value.trim()) {
-                showNotification('[-] NOTHING TO COPY [-]', true);
+                showNotification('❌ NOTHING TO COPY ❌', true);
                 return;
             }
             navigator.clipboard.writeText(outputText.value).then(() => {
-                showNotification('[+] RESULTS COPIED [+]');
+                showNotification('✅ RESULTS COPIED ✅');
             }).catch(() => {
-                showNotification('[!] COPY FAILED [!]', true);
+                showNotification('⚠️ COPY FAILED ⚠️', true);
             });
         });
     </script>
