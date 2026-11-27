@@ -63,10 +63,11 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
         h3,
         label,
         .summary {
-            color: #53ff00;
+            color: #ff9b00;
             font-family: 'Play', sans-serif;
-            font-size: 0.6rem;
-            background: #ffffff78;
+            font-size: 15px;
+            border-radius: 9px;
+            background: #06291694;
         }
 
         ::placeholder {
@@ -124,12 +125,12 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
 
         .title {
             text-align: center;
-            color: #02ff00;
-            font-size: 45px;
+            color: #ffd600;
+            font-size: 35px;
             margin: 0px;
-            font-weight: 600;
+            font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 13px;
+            letter-spacing: 7px;
         }
 
         .summary {
@@ -168,7 +169,7 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
 
         .form-column {
             width: 50%;
-            height: 618px;
+            height: 638px;
             background: rgba(30, 30, 50, 0.0);
             padding: 10px;
             border-radius: 7px;
@@ -648,6 +649,7 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
                     </div>
                     <div class="button-container output-buttons">
                         <button type="button" class="cyber-button" id="copyBtn">📝 Copy Results</button>
+                        <button type="button" class="cyber-button" id="clearBtn">🗑️ CLEAR</button>
                     </div>
                 </div>
             </div>
@@ -830,6 +832,24 @@ WARNING: Steal my code, and I'll call you Pappu — there's no worse shame in th
                 if (el) el.value = '';
             });
         }
+
+        function clearAllForms() {
+                document.getElementById('inputText').value = '';
+                document.getElementById('outputText').value = '';
+
+                clearMiniInputs();
+
+                document.getElementById('summary').innerHTML = '';
+
+                document.querySelectorAll(
+                    '.removed-content-popup, .how-to-use-popup'
+                ).forEach(popup => popup.remove());
+
+                document.getElementById('inputText').focus();
+
+                showNotification('[+] ALL FORMS CLEARED [+]');
+            }
+
         function runAndClear(processingFn) {
             return async function () {
                 try {
@@ -1802,6 +1822,7 @@ Output:
         document.getElementById('tFileBtn').addEventListener('click', runAndClear(tFileFunc));
         document.getElementById('themeFileBtn').addEventListener('click', runAndClear(themeFileFunc));
         document.getElementById('mulBtn').addEventListener('click', runAndClear(mulFunc));
+        document.getElementById('clearBtn').addEventListener('click', clearAllForms);
         document.getElementById('copyBtn').addEventListener('click', function () {
             const outputText = document.getElementById('outputText');
             if (!outputText.value.trim()) {
